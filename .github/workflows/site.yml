@@ -1,0 +1,53 @@
+# Сайт на GitHub Pages: выкладка при каждом изменении и ежедневное обновление линии фронта (DeepState).
+# В настройках репозитория: Settings → Pages → Source: GitHub Actions.
+name: Сайт и линия фронта
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '30 4 * * *'   # каждый день в 04:30 UTC (07:30 МСК), после обновления DeepState около 03:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  front:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install shapely==2.0.6
+      - name: Свежая линия фронта
+        run: python tools/fetch_front.py
+      - name: Пересчёт спорных территорий
+        run: python tools/prep_disputes.py --out data/disputes.json
+      - name: Сохранить, если изменилось
+        run: |
+          git config user.name "polmap-bot"
+          git config user.email "polmap-bot@users.noreply.github.com"
+          git add -A data data_disputes
+          git diff --cached --quiet || (git commit -m "Линия фронта: $(date -u +%F)" && git push)
+  deploy:
+    needs: [front]
+    if: always() && (needs.front.result == 'success' || needs.front.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.dep.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - id: dep
+        uses: actions/deploy-pages@v4
