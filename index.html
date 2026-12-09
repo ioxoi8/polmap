@@ -256,11 +256,11 @@ function openAI(){let m=document.getElementById('aiKeyModal');if(m)m.remove();m=
  $('#akDel').onclick=()=>{saveCfg(null);$('#akKey').value='';msg(L('Ключ удалён','Key deleted'),true);upd()};
  $('.akx').onclick=()=>m.remove();m.addEventListener('click',e=>{if(e.target===m)m.remove()})}
 function upd(){const b=document.getElementById('aiKeyBtn');if(b){const c=cfg();b.textContent=ready(c)?'⚙ '+L('ИИ','AI')+': '+(PROV[c.prov].n.split(' ')[0]):'⚙ '+L('Подключить ИИ','Connect AI');b.classList.toggle('on',ready(c))}}
-const css=document.createElement('style');css.textContent=`#aiKeyBtn{position:absolute;right:62px;top:12px;font-size:12px;padding:5px 10px;border-radius:9px;border:1px solid var(--line);background:#1b212b;color:inherit;cursor:pointer;z-index:5}#aiKeyBtn.on{border-color:#5cc98a}
+const css=document.createElement('style');css.textContent=`#h1{display:inline-block;vertical-align:middle}#aiKeyBtn{position:static;vertical-align:middle;margin:0 0 4px 14px;font-size:12px;padding:5px 10px;border-radius:9px;border:1px solid var(--line);background:#1b212b;color:inherit;cursor:pointer;z-index:5}#aiKeyBtn.on{border-color:#5cc98a}
 #aiKeyModal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:12px}#aiKeyModal .akb{position:relative;width:min(520px,100%);max-height:92vh;overflow:auto;background:#12161d;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:14px}
 #aiKeyModal h3{margin:0 0 6px}#aiKeyModal label{display:flex;flex-direction:column;gap:4px;margin:9px 0;font-size:13px}#aiKeyModal input,#aiKeyModal select{font-size:15px;padding:7px 9px}#aiKeyModal .akc{flex-direction:row;align-items:center;gap:8px}#aiKeyModal .akr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#aiKeyModal .akx{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#1b212b;color:inherit;cursor:pointer}#aiKeyModal a{color:#7cc0f0}
-@media (max-width:900px){#aiKeyBtn{position:static;margin-left:auto}}`;document.head.appendChild(css);
-window.addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('header');if(!h)return;const b=document.createElement('button');b.id='aiKeyBtn';b.type='button';b.onclick=openAI;h.appendChild(b);upd()});
+@media (max-width:900px){#aiKeyBtn{margin:4px 0 6px 0;display:block}}`;document.head.appendChild(css);
+window.addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('header');if(!h)return;const b=document.createElement('button');b.id='aiKeyBtn';b.type='button';b.onclick=openAI;const t=document.getElementById('h1');t?t.after(b):h.appendChild(b);upd()});
 window.PMAI.open=openAI;
 })();
 
