@@ -52,6 +52,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Поисковые страницы (страны, сценарии, sitemap.xml)
+        run: python3 tools/gen_seo.py data/seo.json . https://ioxoi8.github.io/polmap
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
