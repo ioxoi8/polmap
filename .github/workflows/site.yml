@@ -28,6 +28,13 @@ jobs:
         run: python tools/fetch_front.py
       - name: Пересчёт спорных территорий
         run: python tools/prep_disputes.py --out data/disputes.json
+      - name: Ежемесячная отметка (чтобы GitHub не отключил расписание через 60 дней без активности)
+        run: |
+          f=data/heartbeat.txt
+          last=$(cat "$f" 2>/dev/null | cut -c1-10)
+          if [ -z "$last" ] || [ $(( ( $(date -u +%s) - $(date -u -d "$last" +%s 2>/dev/null || echo 0) ) / 86400 )) -ge 25 ]; then
+            echo "$(date -u +%F) — проверка: задача обновления работает" > "$f"
+          fi
       - name: Сохранить, если изменилось
         run: |
           git config user.name "polmap-bot"
